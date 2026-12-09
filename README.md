@@ -7,7 +7,7 @@ Current release: **v0.1.0** (multi-page redesign implemented; final verification
 ## Features
 
 - Shared desktop sidebar and mobile bottom navigation with an active-page indicator.
-- Dashboard with household totals, outstanding balances, recent transactions, and quick navigation.
+- Dashboard with household totals, outstanding balances, and recent transactions.
 - Maintain a roommate list used by the expense form, with individual balances and open obligations.
 - Add shared expenses with a description, total, payer, and participants.
 - Split expenses equally, by exact custom amounts, or by percentages using integer cents and deterministic remainder handling.

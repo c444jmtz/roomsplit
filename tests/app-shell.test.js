@@ -279,15 +279,13 @@ for (const page of PAGES) {
   });
 }
 
-test('dashboard includes household metrics, balances, recent activity, and quick links', async () => {
+test('dashboard includes household metrics, balances, and recent activity', async () => {
   const html = await readProjectFile('index.html');
 
   assert.match(html, /Total household expenses/);
   assert.match(html, /Outstanding balances/);
   assert.match(html, /Recent transactions/);
-  assert.match(html, /class="quick-card"[^>]*href="expenses\.html"/);
-  assert.match(html, /class="quick-card"[^>]*href="roommates\.html"/);
-  assert.match(html, /class="quick-card"[^>]*href="payments\.html"/);
+  assert.doesNotMatch(html, /class="quick-card"/);
 });
 
 test('expenses page includes split editing controls inside a dialog', async () => {

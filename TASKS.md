@@ -83,7 +83,7 @@ Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless 
 - [x] Add shared UI helpers (`js/ui.js`) for money/date formatting, messages, dialogs, and persistence warnings.
 - [x] Add page controllers under `js/pages/` while keeping the existing calculation, split, payment, state, and storage modules shared and behaviorally unchanged.
 - [x] Move expense entry/split editing and payment recording into native dialogs.
-- [x] Add dashboard totals, outstanding balances, recent transactions, and quick navigation.
+- [x] Add dashboard totals, outstanding balances, and recent transactions.
 - [x] Add roommate balances/obligations and move the confirmed "Clear all data" reset to the Roommates page.
 - [x] Add visual redesign tokens (`#F7F7F2`, `#183C32`, `#DCE8DF`, `#202522`), lowercase `roomsplit.` wordmark, responsive layouts, and empty states.
 - [x] Keep one localStorage data source so navigation does not lose data.

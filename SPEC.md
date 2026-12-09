@@ -46,7 +46,7 @@ Roommates often share costs such as rent, utilities, groceries, and supplies, bu
 ## Pages and navigation
 RoomSplit uses four connected static pages that share the same calculation modules, styles, and localStorage key:
 
-1. **Dashboard** (`index.html`) — household expense total, outstanding balances, recent transactions, and quick links to the other pages.
+1. **Dashboard** (`index.html`) — household expense total, outstanding balances, and recent transactions.
 2. **Expenses** (`expenses.html`) — expense history plus add, edit-split, delete, and split controls in a dialog.
 3. **Roommates** (`roommates.html`) — household member management, individual net balances, open obligations, and the confirmed local-data reset.
 4. **Payments** (`payments.html`) — outstanding expense debts, full and partial repayment controls, payment history, and simplified net settlement suggestions.
