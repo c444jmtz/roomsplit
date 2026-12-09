@@ -81,3 +81,7 @@ RoomSplit v0.1.0 now uses a four-page editorial dashboard shell with shared navi
 ## Screenshot
 
 ![RoomSplit dashboard](docs/dashboard.png)
+
+## Demo
+
+![RoomSplit demonstration](docs/demo.gif)
