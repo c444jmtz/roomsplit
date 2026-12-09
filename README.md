@@ -77,3 +77,7 @@ Run the app over HTTP (`python -m http.server 8000`) and verify:
 ## Status
 
 RoomSplit v0.1.0 now uses a four-page editorial dashboard shell with shared navigation and page controllers, while retaining roommate management, expense entry with equal/custom/percentage splits, split editing, newest-first history, deletion, localStorage persistence with backward-compatible migration, net balances, direct expense debts, full/partial repayments with history and reversal, simplified settlement, confirmed reset, and CI workflow configuration. The calculation and storage modules remain shared and unchanged in behavior across pages. Automated/manual verification still requires human execution in this environment (shell access is restricted). See `PROGRESS.md` for completed work and remaining verification.
+
+## Screenshot
+
+![RoomSplit dashboard](docs/dashboard.png)
