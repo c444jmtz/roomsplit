@@ -4,6 +4,7 @@ Scope sentence:
 Roommates waste time manually calculating how much they owe each other for shared household expenses. The smallest version is a single-page web application that records shared expenses and automatically calculates who owes whom.
 
 Technical decisions:
+
 - Vanilla HTML, CSS, and JavaScript.
 - No backend, accounts, external APIs, or LLM.
 - Equal expense splitting.
@@ -15,6 +16,7 @@ Technical decisions:
 - No external dependencies.
 
 Propose the following:
+
 1. SPEC.md with scope, problem, target users, three core features, exclusions, tech stack, setup and testing.
 2. AGENTS.md with development constraints.
 3. Five GitHub issues, each small enough for one PR.
