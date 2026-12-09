@@ -1,15 +1,15 @@
 # AGENTS.md — RoomSplit development rules
 
 ## Project goal
-Build the smallest useful RoomSplit web app (v0.1.0): a single-page static app that records shared expenses and calculates who owes whom.
+Build the smallest useful RoomSplit web dashboard (v0.1.0): a static, multi-page app (Dashboard, Expenses, Roommates, Payments) that records shared expenses and calculates who owes whom.
 
 ## Hard constraints (must follow)
 - Use **vanilla HTML, CSS, and JavaScript only**.
 - **No backend**, no authentication/accounts, no external APIs, no LLM features.
 - **No external dependencies** (no npm packages, no CDN libraries, no frameworks).
-- Keep the app compatible with **GitHub Pages** (static files only).
-- Use **localStorage** for persistence.
-- Support **equal expense splitting only** in v0.1.0.
+- Keep the app compatible with **GitHub Pages** (static files only) and use relative paths between pages.
+- Use **localStorage** for persistence, with one shared data source across pages.
+- Support **equal, custom-amount, and percentage expense splitting** in v0.1.0.
 - Store and calculate money as **integer cents** to avoid rounding errors.
 - Keep the UI **responsive and minimalist**.
 - Use the **built-in Node.js test runner** (`node --test`) for automated tests.
