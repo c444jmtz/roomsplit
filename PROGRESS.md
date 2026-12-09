@@ -102,6 +102,14 @@ Tracks completed work for the RoomSplit v0.1.0 project.
 - [x] Rerun `node --test`. Confirmed by human-run `node --test` in Git Bash: 89 passing, 0 failing, 0 skipped, 0 cancelled (882.5631 ms).
 - [ ] Manually verify navigation, dialogs, cross-page persistence, reset, and mobile layout in a browser over HTTP. **Requires human execution.**
 
+## Dashboard navigation cleanup (implementation complete; browser verification pending)
+- [x] Removed the redundant Expenses, Roommates, and Payments quick-navigation cards from the dashboard content.
+- [x] Kept the desktop sidebar and mobile bottom navigation as the page-navigation entry points.
+- [x] Preserved dashboard metrics, balances, recent activity, and all existing functionality.
+- [x] Removed the unused quick-link styles and increased spacing below the metric grid.
+- [x] Updated the dashboard shell test and the README/SPEC dashboard descriptions.
+- [ ] Manually verify the dashboard layout at narrow and wide widths. **Requires human execution.**
+
 ## Notes / decisions log
 - 2026-12-09: Accepted defaults: roommate list UI, deterministic remainder allocation (sorted names), simplified net settlement, integer cents, `$0.00` formatting, timestamp for ordering, no external deps.
 - 2026-12-09: Clarifications accepted: include expense deletion + confirmed reset button; use local HTTP server (not `file://`); add GitHub Actions in Issue 5; initial release `v0.1.0`; never commit secrets/credentials; explain commands before executing them.
@@ -128,6 +136,7 @@ Tracks completed work for the RoomSplit v0.1.0 project.
 - 2026-12-09: Redesigned the UI into four connected pages with a shared sidebar/mobile navigation component, page controllers, native dialogs, and the requested editorial palette. Calculation/split/payment/state/storage modules and the single localStorage record were preserved. Static page-shell and navigation tests were rewritten; their execution was later confirmed by the human-run suite.
 - 2026-12-09: Corrected the payments-page copy assertion in `tests/app-shell.test.js` so it matches the wrapped HTML text (`settlement suggestions stay separate`) and separately checks the settlement list's `aria-label`. Test-only change; no product behavior changed.
 - 2026-12-09: Final automated verification completed by the user in Git Bash with `node --test`: 89 tests passed, 0 failed, 0 skipped, 0 cancelled; total execution time 882.5631 ms. No application code or tests were changed for this verification. Manual browser verification remains pending.
+- 2026-12-09: Removed the duplicate quick-navigation cards from the dashboard content because the desktop sidebar and mobile bottom navigation already provide those links. Removed the orphaned quick-card CSS, increased the metric-grid bottom spacing, updated the dashboard shell test, and corrected the README/SPEC dashboard descriptions. Automated tests were updated but not executed in this environment; manual layout verification remains pending.
 
 ## Verification status
 - [x] Automated tests: human-run `node --test` in Git Bash reports 89 passing, 0 failing, 0 skipped, 0 cancelled (882.5631 ms).
