@@ -1,0 +1,7 @@
+opencode.json
+overnight.sh
+logs/
+plan-output.txt
+node_modules/
+.env
+.env.*
