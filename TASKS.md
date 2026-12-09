@@ -3,6 +3,7 @@
 Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless a dependency clearly allows a small parallel split.
 
 ## Issue 1 — Project scaffold and planning docs (implementation complete; verification pending)
+
 - [x] Confirm planning docs exist and match agreed scope (`SPEC.md`, `AGENTS.md`).
 - [x] Create `TASKS.md` (this checklist) and `PROGRESS.md` (status tracker).
 - [x] Update `README.md` with project description, local HTTP server setup, test command, and v0.1.0 note.
@@ -14,6 +15,7 @@ Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless 
 - [x] Run `node --test` and confirm scaffold tests pass. Confirmed via provided output (6 passing).
 
 ## Issue 2 — Money/split calculation logic with tests (complete)
+
 - [x] Create `js/logic.js` with pure, DOM-free functions.
 - [x] Implement currency parsing/normalization to integer cents.
 - [x] Implement cents-to-display formatting (`$0.00`).
@@ -24,6 +26,7 @@ Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless 
 - [x] Run `node --test` and confirm all tests pass. Confirmed via provided output (27 passing).
 
 ## Issue 3 — LocalStorage persistence layer (complete)
+
 - [x] Create `js/storage.js` with namespaced storage key (`roomsplit:v1`).
 - [x] Define versioned data shape (`{ version, roommates, expenses }`) for roommates and expenses.
 - [x] Implement safe load/save/clear helpers.
@@ -33,6 +36,7 @@ Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless 
 - [x] Run `node --test` and confirm all tests pass. Confirmed via provided output (42 passing, including storage tests).
 
 ## Issue 4 — Expense entry, roommate management, and history UI (implementation complete; browser verification pending)
+
 - [x] Build roommate list UI (add roommate; prevent empty/duplicate names as appropriate).
 - [x] Build add-expense form (description, amount, payer, participants).
 - [x] Wire form submission to validation, cent-based logic, and storage.
@@ -43,6 +47,7 @@ Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless 
 - [ ] Manually verify add/delete flows in browser (served via local HTTP server). **Requires human execution; shell access is restricted.**
 
 ## Issue 5 — Settlement summary, reset, polish, CI, and release prep (implementation complete; browser verification pending)
+
 - [x] Render net balances per person.
 - [x] Render simplified settlement summary ("who owes whom") with concrete amounts.
 - [x] Add confirmed "Clear all data" reset button (confirmation required before clearing).
@@ -58,6 +63,7 @@ Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless 
 - [ ] Mark v0.1.0 as ready/released in docs once acceptance criteria are met. **Blocked on human browser smoke-test verification.**
 
 ## Issue 6 — Custom and percentage splits (implementation complete; browser verification pending)
+
 - [x] Add pure `js/splits.js` parsing, validation, deterministic percentage rounding, and stored-split normalization.
 - [x] Extend expense state with optional split metadata while preserving legacy equal expenses.
 - [x] Add split editing for existing expenses with locked amount/participants.
@@ -68,6 +74,7 @@ Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless 
 - [ ] Manually verify equal/custom/percentage splits and split editing in a browser over HTTP. **Requires human execution.**
 
 ## Issue 7 — Individual debt repayments (implementation complete; browser verification pending)
+
 - [x] Add pure `js/payments.js` debt calculation, repayment validation, history ordering, reversal, and normalization.
 - [x] Add optional persisted `payments` history with backward-compatible migration for existing stored data.
 - [x] Add full/partial Mark as Paid controls and payment history UI.
@@ -78,6 +85,7 @@ Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless 
 - [ ] Manually verify repayment, reversal, refresh persistence, and mobile layout in a browser over HTTP. **Requires human execution.**
 
 ## Issue 8 — Multi-page financial dashboard redesign (implementation complete; browser verification pending)
+
 - [x] Replace the single page with four static pages: Dashboard (`index.html`), Expenses (`expenses.html`), Roommates (`roommates.html`), and Payments (`payments.html`).
 - [x] Add shared navigation (`js/nav.js`) with inline SVG icons, desktop sidebar, mobile bottom bar, relative links, and active-page highlighting.
 - [x] Add shared UI helpers (`js/ui.js`) for money/date formatting, messages, dialogs, and persistence warnings.
@@ -93,6 +101,7 @@ Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless 
 - [ ] Manually verify all four pages, navigation, dialogs, cross-page persistence, reset, and responsive layouts in a browser over HTTP. **Requires human execution.**
 
 ## Cross-cutting checks (every issue/PR)
+
 - [x] Keep solution vanilla (HTML/CSS/JS only), static, and GitHub Pages compatible.
 - [x] Keep money calculations in integer cents.
 - [x] No external dependencies added.
@@ -101,5 +110,6 @@ Ordered checklist for building RoomSplit v0.1.0. Complete items in order unless 
 - [x] Update `PROGRESS.md` when tasks are completed.
 
 ## Review note (2026-12-09)
+
 - Issues 6 and 7 add custom/percentage splits and individual repayments. The full automated suite has since been run by a human in Git Bash: 89 passing, 0 failing, 0 skipped, 0 cancelled (882.5631 ms).
 - Issue 8 restructures the UI into four connected pages with shared navigation and dialogs while preserving the existing calculation/storage behavior. Automated page/navigation tests are included in the passing suite. Remaining work is the manual browser smoke test over a local HTTP server; then mark v0.1.0 ready if acceptance criteria pass.

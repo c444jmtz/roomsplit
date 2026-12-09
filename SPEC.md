@@ -3,17 +3,21 @@ Roommates waste time manually calculating how much they owe each other for share
 # RoomSplit — SPEC
 
 ## Scope
+
 RoomSplit is a static, multi-page web dashboard that helps roommates record shared household expenses and automatically calculate who owes whom. The v0.1.0 release supports equal, custom-amount, and percentage splitting plus individual debt repayments, runs entirely in the browser, and persists data locally on the same device.
 
 ## Problem
+
 Roommates often share costs such as rent, utilities, groceries, and supplies, but tracking these expenses manually is error-prone and time-consuming. People need a quick way to record what was paid and see a fair settlement without spreadsheets or accounts.
 
 ## Target users
+
 - Roommates sharing an apartment or house
 - Small households (2–6 people) splitting common expenses
 - Users who want a simple, private, no-signup tool that works on desktop and mobile
 
 ## Core features (v1 / v0.1.0)
+
 1. **Manage roommates and add shared expenses**
    - User maintains a simple roommate list (add names) to avoid typos and keep balances consistent.
    - User enters an expense description, total amount, payer, and selected participants.
@@ -44,6 +48,7 @@ Roommates often share costs such as rent, utilities, groceries, and supplies, bu
    - The app remains usable on mobile and desktop with a responsive, minimalist interface.
 
 ## Pages and navigation
+
 RoomSplit uses four connected static pages that share the same calculation modules, styles, and localStorage key:
 
 1. **Dashboard** (`index.html`) — household expense total, outstanding balances, and recent transactions.
@@ -56,6 +61,7 @@ Shared navigation is rendered by `js/nav.js` with inline SVG icons. Desktop uses
 Expense and payment entry use native `<dialog>` elements with accessible labels and focusable close/cancel controls.
 
 ## Exclusions (not in v0.1.0)
+
 - No backend, user accounts, authentication, or multi-device sync
 - No external APIs, databases, or LLM features
 - No receipt uploads, categories, tags, or recurring expenses
@@ -64,6 +70,7 @@ Expense and payment entry use native `<dialog>` elements with accessible labels 
 - No external dependencies or build tools
 
 ## Tech stack
+
 - **Frontend:** Vanilla HTML, CSS, and JavaScript (ES modules)
 - **Persistence:** Browser `localStorage` (namespaced, versioned data shape with safe fallback on corrupt data)
 - **Money representation:** Integer cents (e.g., `$10.01` stored/calculated as `1001`)
@@ -73,6 +80,7 @@ Expense and payment entry use native `<dialog>` elements with accessible labels 
 - **Dependencies:** None (no npm runtime/dev dependencies)
 
 ## Project structure
+
 - `index.html` — dashboard page
 - `expenses.html` — expense history and add/edit/delete controls
 - `roommates.html` — household member management, balances, obligations, and reset
@@ -97,6 +105,7 @@ Expense and payment entry use native `<dialog>` elements with accessible labels 
 - `SPEC.md`, `AGENTS.md`, `TASKS.md`, `PROGRESS.md`, `README.md` — project docs
 
 ## Setup
+
 1. Clone the repository.
 2. Open the project folder in a terminal.
 3. Start a local HTTP server from the project root (do **not** open `index.html` directly via `file://`).
@@ -107,6 +116,7 @@ Expense and payment entry use native `<dialog>` elements with accessible labels 
 No install step is required because there are no external dependencies.
 
 ## Testing
+
 - Use the Node.js built-in test runner (no external test libraries).
 - Run all tests locally:
   - `node --test`
@@ -126,13 +136,16 @@ No install step is required because there are no external dependencies.
   - Verify the persistent desktop sidebar, mobile bottom navigation, dialogs, and narrow/wide layouts
 
 ## Security and repository hygiene
+
 - Never commit secrets or credentials (API keys, tokens, passwords, `.env` secrets, or private keys).
 - Use only local browser storage for app data; no external services.
 
 ## Versioning
+
 - Initial release version: **v0.1.0** (first usable static release).
 
 ## Acceptance criteria for v0.1.0
+
 - User can navigate the Dashboard, Expenses, Roommates, and Payments pages through working desktop sidebar and mobile bottom navigation, with the active page highlighted.
 - Application data persists across page navigation and reloads through one shared localStorage record.
 - User can add roommates and add a valid shared expense.
